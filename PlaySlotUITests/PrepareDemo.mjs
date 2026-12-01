@@ -86,7 +86,7 @@ async function prepare() {
     ];
     // Provide a starting point for the slot picker even when the live demo dates have passed.
     let openPath;
-    for (const hour of [16, 17, 18, 19, 20]) {
+    for (const hour of [16, 17, 18, 19, 8, 9, 10, 11, 12, 13, 14, 15]) {
         const openStart = today + 86_400_000 + hour * 3_600_000;
         const openId = "demo-basketball_" + openStart;
         openPath = "slots/" + openId;
