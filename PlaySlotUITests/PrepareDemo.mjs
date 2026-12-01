@@ -51,7 +51,7 @@ async function prepare() {
     console.log("::add-mask::" + password);
     const account = await auth("signUp", { email, password, returnSecureToken: true });
     console.log("::add-mask::" + account.idToken);
-    state = { token: account.idToken, paths: [] };
+    state = { email, password, token: account.idToken, paths: [] };
     saveState();
 
     const uid = account.localId;
@@ -92,6 +92,12 @@ async function prepare() {
 async function cleanup() {
     if (!existsSync(file)) return;
     state = JSON.parse(readFileSync(file, "utf8"));
+    // Firebase account deletion requires a recent sign-in.
+    const account = await auth("signInWithPassword", {
+        email: state.email, password: state.password, returnSecureToken: true
+    });
+    console.log("::add-mask::" + account.idToken);
+    state.token = account.idToken;
     try {
         if (state.paths.length) {
             await database(":commit", "POST", { writes: state.paths.map(path => ({ delete: projectPath + "/" + path })) });
