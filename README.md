@@ -26,7 +26,7 @@ The app uses Swift, SwiftUI, Firebase Authentication, Cloud Firestore, URLSessio
 
 The iOS app uses the **PlaySlot** Firebase project (`playslot-f99c3`) and bundle ID `com.siam.PlaySlot`.
 
-1. The repo includes the PlaySlot iOS client configuration at `PlaySlot/GoogleService-Info.plist`. XcodeGen includes it when generating the project.
+1. The repo includes the PlaySlot iOS client configuration at `PlaySlot/GoogleService-Info.plist`. The Xcode project bundles it with the app.
 2. In the [Firebase console](https://console.firebase.google.com/), enable Email/Password and create the default Firestore database. Firebase Test mode can be used temporarily with disposable test data.
 3. When you're ready to enforce student and admin access on Firebase, publish `firestore.rules`. The [Firebase CLI](https://firebase.google.com/docs/cli) can deploy the rules from the repository root.
 
@@ -36,17 +36,11 @@ The iOS app uses the **PlaySlot** Firebase project (`playslot-f99c3`) and bundle
 
 ## Run on a lab Mac
 
-1. Use Xcode 16 or newer with an iOS Simulator installed. Install [XcodeGen](https://github.com/yonaskolb/XcodeGen) with Homebrew if needed.
-2. From the repository root, run these commands.
-
-   ```sh
-   brew install xcodegen
-   xcodegen generate
-   open PlaySlot.xcodeproj
-   ```
-
+1. Clone this repository or extract the downloaded ZIP on a Mac with Xcode 16 or newer and an iOS Simulator.
+2. Double-click **PlaySlot.xcodeproj** in the repository folder. You can also run `open PlaySlot.xcodeproj` from that folder.
 3. Let Xcode resolve packages. Choose the **PlaySlot** scheme and an iPhone Simulator, then press **Run**. The minimum deployment target is iOS 16. A Simulator build does not need a paid Apple Developer account.
-4. If you replace the Firebase plist with one for another project, update the bundle ID if needed and run `xcodegen generate` again.
+
+The repository includes the Xcode project. If you change `project.yml` or add or remove Swift files, install [XcodeGen](https://github.com/yonaskolb/XcodeGen) with `brew install xcodegen`, run `xcodegen generate`, and commit the updated project. If a replacement Firebase configuration uses a different bundle ID, update it in `project.yml` before regenerating.
 
 ## Make a demo admin
 
@@ -56,7 +50,7 @@ The iOS app uses the **PlaySlot** Firebase project (`playslot-f99c3`) and bundle
 
 ## GitHub Actions
 
-The **iOS Simulator build** workflow generates the Xcode project and runs `xcodebuild` on a macOS runner for pushes, pull requests, and manual runs. It builds with the bundled Firebase client configuration and requires no Apple signing. A green run checks compilation. Run the app in an iOS Simulator to exercise booking and authentication.
+The **iOS Simulator build** workflow builds the checked-in Xcode project with `xcodebuild` on a macOS runner for pushes, pull requests, and manual runs. It builds with the bundled Firebase client configuration and requires no Apple signing. A green run checks compilation. Run the app in an iOS Simulator to exercise booking and authentication.
 
 ## Viva notes
 

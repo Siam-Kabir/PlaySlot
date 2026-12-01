@@ -4,7 +4,7 @@ xcuserdata/
 DerivedData/
 build/
 .build/
-PlaySlot.xcodeproj/
+PlaySlot.xcodeproj/project.xcworkspace/
 GoogleService-Info*.plist
 !/PlaySlot/GoogleService-Info.plist
 firebase-debug.log

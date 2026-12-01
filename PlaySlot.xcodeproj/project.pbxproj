@@ -1,0 +1,547 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00142BB57D2167E92A2D8A06 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E6824B97DC25B6F797DD5E25 /* Assets.xcassets */; };
+		0495D4530B5981C299F35E95 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F6094067EB8BC97E69F515D0 /* GoogleService-Info.plist */; };
+		4224729BD821ADEBFD0F49A4 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = A1667344E3CF1EC293BE5392 /* FirebaseAuth */; };
+		4542867787055EDA647888A2 /* AuthViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292922A1555C0E92EE649886 /* AuthViews.swift */; };
+		77ADC58AEDD15431891DA597 /* BookingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60D3EEAB3DE691C932EE4F8 /* BookingService.swift */; };
+		80672FC3978EC147446ECC5E /* PlaySlotFirebase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9988981E2C81E014144B2DB3 /* PlaySlotFirebase.swift */; };
+		88467BF9E3A1D25869079675 /* AdminViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F463F2315A67E6C4FC175AD /* AdminViews.swift */; };
+		8C42011C2C4ECBAA77315AE0 /* SharedViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66C2094150C530B0FE7672F5 /* SharedViews.swift */; };
+		8E9CF058379809CE31F4FA03 /* StudentViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7377C928A0079806F8013465 /* StudentViews.swift */; };
+		9749EE3FF15C341BECF397FE /* BookingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2539437DBC017F3AD053CCC7 /* BookingsView.swift */; };
+		9FD4345FFC5179644BB26B9A /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6B0D91D7931E928983A1E646 /* FirebaseCore */; };
+		AE619EA21C1B624A20F4CE56 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D4B6908A3D5541415447B1 /* WeatherService.swift */; };
+		BA8BD9A49A849D40A421D0A4 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48BB6FC90E53D98843FA5074 /* AuthService.swift */; };
+		C3467FAD494A48895809EBF0 /* PlaySlotScreenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8523C501D9E1FEFFAF356993 /* PlaySlotScreenshots.swift */; };
+		DC4FB1BC11241C13139A6FAA /* PlaySlotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B35EA18AB9CD72C9ABB67732 /* PlaySlotApp.swift */; };
+		ED45EB9A85AA7E36B69A9D93 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F8ED1315FFF5A503587288 /* Models.swift */; };
+		F72D41EA3631CB1B738087C4 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 84ABC9571DE48B9919C4C6ED /* FirebaseFirestore */; };
+		FEBFC2B8983DA2077D939FA5 /* PlaySlotTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E188602E2641B863C5163EE3 /* PlaySlotTheme.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F032379975F4556C558FC899 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 09C78EF24EB186A938098BB7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 21EC80C295D16C1DDFAB69C7;
+			remoteInfo = PlaySlot;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		18F8ED1315FFF5A503587288 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1F463F2315A67E6C4FC175AD /* AdminViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminViews.swift; sourceTree = "<group>"; };
+		2539437DBC017F3AD053CCC7 /* BookingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingsView.swift; sourceTree = "<group>"; };
+		292922A1555C0E92EE649886 /* AuthViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViews.swift; sourceTree = "<group>"; };
+		39D4B6908A3D5541415447B1 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		48BB6FC90E53D98843FA5074 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		66C2094150C530B0FE7672F5 /* SharedViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedViews.swift; sourceTree = "<group>"; };
+		7377C928A0079806F8013465 /* StudentViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudentViews.swift; sourceTree = "<group>"; };
+		79D31318CD322447DAA9C587 /* PlaySlot.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PlaySlot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8523C501D9E1FEFFAF356993 /* PlaySlotScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaySlotScreenshots.swift; sourceTree = "<group>"; };
+		9988981E2C81E014144B2DB3 /* PlaySlotFirebase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaySlotFirebase.swift; sourceTree = "<group>"; };
+		B35EA18AB9CD72C9ABB67732 /* PlaySlotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaySlotApp.swift; sourceTree = "<group>"; };
+		DF1B996A1233FAFE7C4E1C35 /* PlaySlotUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PlaySlotUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E188602E2641B863C5163EE3 /* PlaySlotTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaySlotTheme.swift; sourceTree = "<group>"; };
+		E6824B97DC25B6F797DD5E25 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F6094067EB8BC97E69F515D0 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		F60D3EEAB3DE691C932EE4F8 /* BookingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		35D1A6B3CC627914F2253875 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9FD4345FFC5179644BB26B9A /* FirebaseCore in Frameworks */,
+				4224729BD821ADEBFD0F49A4 /* FirebaseAuth in Frameworks */,
+				F72D41EA3631CB1B738087C4 /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		072738FBC7DC451043355F40 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				66C2094150C530B0FE7672F5 /* SharedViews.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		49F30804051E64314168B623 /* PlaySlotUITests */ = {
+			isa = PBXGroup;
+			children = (
+				8523C501D9E1FEFFAF356993 /* PlaySlotScreenshots.swift */,
+			);
+			path = PlaySlotUITests;
+			sourceTree = "<group>";
+		};
+		59C89D4970B124C006FF2F86 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				E188602E2641B863C5163EE3 /* PlaySlotTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		7E4851FEADAE9CC36B517AE6 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1F463F2315A67E6C4FC175AD /* AdminViews.swift */,
+				292922A1555C0E92EE649886 /* AuthViews.swift */,
+				2539437DBC017F3AD053CCC7 /* BookingsView.swift */,
+				7377C928A0079806F8013465 /* StudentViews.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A6B27FA2C1BCCAB896483C37 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				18F8ED1315FFF5A503587288 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B4A0F8C48F76717160912BE3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				79D31318CD322447DAA9C587 /* PlaySlot.app */,
+				DF1B996A1233FAFE7C4E1C35 /* PlaySlotUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CE695367338EF0A591728B55 = {
+			isa = PBXGroup;
+			children = (
+				DA5186CC8A79EAC216BF5540 /* PlaySlot */,
+				49F30804051E64314168B623 /* PlaySlotUITests */,
+				B4A0F8C48F76717160912BE3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D0A79551BF447588F5DF3C08 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				48BB6FC90E53D98843FA5074 /* AuthService.swift */,
+				F60D3EEAB3DE691C932EE4F8 /* BookingService.swift */,
+				9988981E2C81E014144B2DB3 /* PlaySlotFirebase.swift */,
+				39D4B6908A3D5541415447B1 /* WeatherService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DA5186CC8A79EAC216BF5540 /* PlaySlot */ = {
+			isa = PBXGroup;
+			children = (
+				E6824B97DC25B6F797DD5E25 /* Assets.xcassets */,
+				F6094067EB8BC97E69F515D0 /* GoogleService-Info.plist */,
+				B35EA18AB9CD72C9ABB67732 /* PlaySlotApp.swift */,
+				072738FBC7DC451043355F40 /* Components */,
+				A6B27FA2C1BCCAB896483C37 /* Models */,
+				D0A79551BF447588F5DF3C08 /* Services */,
+				59C89D4970B124C006FF2F86 /* Theme */,
+				7E4851FEADAE9CC36B517AE6 /* Views */,
+			);
+			path = PlaySlot;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		21EC80C295D16C1DDFAB69C7 /* PlaySlot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4F141DF5B7D63390BDDCF304 /* Build configuration list for PBXNativeTarget "PlaySlot" */;
+			buildPhases = (
+				920FE2D8962EC9CBFF4324E5 /* Sources */,
+				97829D0DFB1534E8F8A92C63 /* Resources */,
+				35D1A6B3CC627914F2253875 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PlaySlot;
+			packageProductDependencies = (
+				6B0D91D7931E928983A1E646 /* FirebaseCore */,
+				A1667344E3CF1EC293BE5392 /* FirebaseAuth */,
+				84ABC9571DE48B9919C4C6ED /* FirebaseFirestore */,
+			);
+			productName = PlaySlot;
+			productReference = 79D31318CD322447DAA9C587 /* PlaySlot.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D07E6B955C85EDC1D7B96CD8 /* PlaySlotUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F36CCDD8638F8B3099165F57 /* Build configuration list for PBXNativeTarget "PlaySlotUITests" */;
+			buildPhases = (
+				0A38A99D28341E079065A1C7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				38D02F0D626DF803D2D8C07E /* PBXTargetDependency */,
+			);
+			name = PlaySlotUITests;
+			packageProductDependencies = (
+			);
+			productName = PlaySlotUITests;
+			productReference = DF1B996A1233FAFE7C4E1C35 /* PlaySlotUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		09C78EF24EB186A938098BB7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D07E6B955C85EDC1D7B96CD8 = {
+						TestTargetID = 21EC80C295D16C1DDFAB69C7;
+					};
+				};
+			};
+			buildConfigurationList = BEE11D372181041805717C31 /* Build configuration list for PBXProject "PlaySlot" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CE695367338EF0A591728B55;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				747A2869D0FD4AC87DF35B7D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B4A0F8C48F76717160912BE3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				21EC80C295D16C1DDFAB69C7 /* PlaySlot */,
+				D07E6B955C85EDC1D7B96CD8 /* PlaySlotUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		97829D0DFB1534E8F8A92C63 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00142BB57D2167E92A2D8A06 /* Assets.xcassets in Resources */,
+				0495D4530B5981C299F35E95 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0A38A99D28341E079065A1C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C3467FAD494A48895809EBF0 /* PlaySlotScreenshots.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		920FE2D8962EC9CBFF4324E5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88467BF9E3A1D25869079675 /* AdminViews.swift in Sources */,
+				BA8BD9A49A849D40A421D0A4 /* AuthService.swift in Sources */,
+				4542867787055EDA647888A2 /* AuthViews.swift in Sources */,
+				77ADC58AEDD15431891DA597 /* BookingService.swift in Sources */,
+				9749EE3FF15C341BECF397FE /* BookingsView.swift in Sources */,
+				ED45EB9A85AA7E36B69A9D93 /* Models.swift in Sources */,
+				DC4FB1BC11241C13139A6FAA /* PlaySlotApp.swift in Sources */,
+				80672FC3978EC147446ECC5E /* PlaySlotFirebase.swift in Sources */,
+				FEBFC2B8983DA2077D939FA5 /* PlaySlotTheme.swift in Sources */,
+				8C42011C2C4ECBAA77315AE0 /* SharedViews.swift in Sources */,
+				8E9CF058379809CE31F4FA03 /* StudentViews.swift in Sources */,
+				AE619EA21C1B624A20F4CE56 /* WeatherService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		38D02F0D626DF803D2D8C07E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 21EC80C295D16C1DDFAB69C7 /* PlaySlot */;
+			targetProxy = F032379975F4556C558FC899 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		070C0F20D8DCB925B71D9B59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3D06C58DC27CA9DE080A4A07 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8598A1B53D8B3264A01C1CDB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.siam.PlaySlot.UITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PlaySlot;
+			};
+			name = Release;
+		};
+		D99707DFC12CDB70855C0E62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PlaySlot;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.siam.PlaySlot;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DA4F85B3AD5846C8D9E8F192 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.siam.PlaySlot.UITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PlaySlot;
+			};
+			name = Debug;
+		};
+		F283754252BEA6705620CBA4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PlaySlot;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.siam.PlaySlot;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4F141DF5B7D63390BDDCF304 /* Build configuration list for PBXNativeTarget "PlaySlot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F283754252BEA6705620CBA4 /* Debug */,
+				D99707DFC12CDB70855C0E62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BEE11D372181041805717C31 /* Build configuration list for PBXProject "PlaySlot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				070C0F20D8DCB925B71D9B59 /* Debug */,
+				3D06C58DC27CA9DE080A4A07 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F36CCDD8638F8B3099165F57 /* Build configuration list for PBXNativeTarget "PlaySlotUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA4F85B3AD5846C8D9E8F192 /* Debug */,
+				8598A1B53D8B3264A01C1CDB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		747A2869D0FD4AC87DF35B7D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 11.15.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6B0D91D7931E928983A1E646 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 747A2869D0FD4AC87DF35B7D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		84ABC9571DE48B9919C4C6ED /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 747A2869D0FD4AC87DF35B7D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		A1667344E3CF1EC293BE5392 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 747A2869D0FD4AC87DF35B7D /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 09C78EF24EB186A938098BB7 /* Project object */;
+}
