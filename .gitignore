@@ -9,3 +9,6 @@ GoogleService-Info*.plist
 !/PlaySlot/GoogleService-Info.plist
 firebase-debug.log
 firestore-debug.log
+/demo-local/
+/artifacts/
+/PlaySlotUITests/DemoLogin.json

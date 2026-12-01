@@ -1,0 +1,72 @@
+name: PlaySlot screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up the simulator
+        shell: bash
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_16.4.app
+          brew install xcodegen
+          simulator_id="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devices=json.load(sys.stdin)["devices"]; print(next(d["udid"] for runtime, group in devices.items() if runtime.endswith("iOS-18-5") for d in group if d["name"] == "iPhone 16"))')"
+          echo "SIMULATOR_ID=$simulator_id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$simulator_id"
+          xcrun simctl bootstatus "$simulator_id" -b
+          xcrun simctl status_bar "$simulator_id" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+
+      - name: Prepare a temporary screenshot account
+        shell: bash
+        run: |
+          export FIREBASE_CLIENT_KEY="$(plutil -extract API_KEY raw PlaySlot/GoogleService-Info.plist)"
+          node PlaySlotUITests/PrepareDemo.mjs prepare
+
+      - name: Run the app and take screenshots
+        shell: bash
+        run: |
+          xcodegen generate
+          xcodebuild test -project PlaySlot.xcodeproj -scheme "PlaySlot Screenshots" \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -parallel-testing-enabled NO -resultBundlePath screenshots.xcresult
+
+      - name: Export named screenshots
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          if [[ ! -d screenshots.xcresult ]]; then exit 0; fi
+          xcrun xcresulttool export attachments --path screenshots.xcresult --output-path attachments
+          python3 - <<'PY'
+          import json, pathlib, re, shutil
+          folder = pathlib.Path("attachments")
+          output = pathlib.Path("screenshots")
+          output.mkdir(exist_ok=True)
+          for item in json.loads((folder / "manifest.json").read_text()):
+              for attachment in item["attachments"]:
+                  name = re.match(r"(0[1-6]-[a-z-]+)", attachment["suggestedHumanReadableName"])
+                  if name:
+                      shutil.copyfile(folder / attachment["exportedFileName"], output / (name[1] + ".png"))
+          PY
+
+      - name: Upload UI screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playslot-ui-screenshots
+          path: screenshots/*.png
+          if-no-files-found: ignore
+
+      - name: Remove the temporary account
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          export FIREBASE_CLIENT_KEY="$(plutil -extract API_KEY raw PlaySlot/GoogleService-Info.plist)"
+          node PlaySlotUITests/PrepareDemo.mjs cleanup

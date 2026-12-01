@@ -76,6 +76,7 @@ struct ExploreView: View {
                         .playSlotCard()
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("ground-\(ground.id)")
                 }
             }
             .padding(20)

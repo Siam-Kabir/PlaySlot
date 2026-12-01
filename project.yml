@@ -36,8 +36,30 @@ targets:
       - package: Firebase
         product: FirebaseFirestore
 
+  PlaySlotUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PlaySlotUITests
+        excludes:
+          - PrepareDemo.mjs
+    dependencies:
+      - target: PlaySlot
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.siam.PlaySlot.UITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: PlaySlot
+
 schemes:
   PlaySlot:
     build:
       targets:
         PlaySlot: all
+  PlaySlot Screenshots:
+    build:
+      targets:
+        PlaySlot: all
+    test:
+      targets:
+        - PlaySlotUITests

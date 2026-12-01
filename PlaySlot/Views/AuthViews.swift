@@ -67,12 +67,14 @@ struct AuthView: View {
                     }
                     if !auth.signedIn {
                         TextField("Email", text: $email)
+                            .accessibilityIdentifier("login-email")
                             .keyboardType(.emailAddress)
                             .textContentType(.emailAddress)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                             .textFieldStyle(.roundedBorder)
                         SecureField("Password", text: $password)
+                            .accessibilityIdentifier("login-password")
                             .textContentType(registering ? .newPassword : .password)
                             .textFieldStyle(.roundedBorder)
                         if registering {
@@ -102,6 +104,7 @@ struct AuthView: View {
                             }
                         }
                         .buttonStyle(PlaySlotButton())
+                        .accessibilityIdentifier("login-submit")
                         .disabled(!valid || auth.busy)
                     }
 
