@@ -6,5 +6,6 @@ build/
 .build/
 PlaySlot.xcodeproj/
 GoogleService-Info*.plist
+!/PlaySlot/GoogleService-Info.plist
 firebase-debug.log
 firestore-debug.log
