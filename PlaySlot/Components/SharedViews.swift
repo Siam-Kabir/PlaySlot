@@ -1,5 +1,20 @@
 import SwiftUI
 
+struct SportMark: View {
+    let icon: String
+    var onDark = false
+
+    var body: some View {
+        Image(systemName: icon)
+            .font(.title3.weight(.semibold))
+            .foregroundStyle(onDark ? PlaySlotTheme.pine : PlaySlotTheme.forest)
+            .frame(width: 46, height: 46)
+            .background(onDark ? PlaySlotTheme.lime : PlaySlotTheme.soft,
+                        in: RoundedRectangle(cornerRadius: 13))
+            .accessibilityHidden(true)
+    }
+}
+
 struct ScreenMessage: View {
     let title: String
     let detail: String
@@ -7,11 +22,7 @@ struct ScreenMessage: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundStyle(PlaySlotTheme.forest)
-                .frame(width: 48, height: 48)
-                .background(PlaySlotTheme.soft, in: RoundedRectangle(cornerRadius: 12))
+            SportMark(icon: icon)
             Text(title).font(.headline)
             Text(detail).font(.subheadline).foregroundStyle(PlaySlotTheme.muted)
         }
@@ -35,26 +46,33 @@ struct WeatherCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            Text(title).font(.subheadline.weight(.semibold))
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(title).font(.subheadline.weight(.semibold))
+                Spacer(minLength: 8)
+                Text(GroundTime.label(time, format: "EEE, h a"))
+                    .font(.caption).foregroundStyle(PlaySlotTheme.muted)
+            }
             if loading {
                 ProgressView("Loading forecast…").font(.footnote)
             } else if let forecast {
-                Label {
-                    Text("\(forecast.temperature, specifier: "%.0f")°C · \(forecast.condition)")
-                        .font(.headline)
-                } icon: {
-                    Image(systemName: forecast.icon).foregroundStyle(PlaySlotTheme.forest)
+                HStack(alignment: .center, spacing: 10) {
+                    Image(systemName: forecast.icon)
+                        .font(.title2).foregroundStyle(PlaySlotTheme.forest)
+                        .accessibilityHidden(true)
+                    Text("\(forecast.temperature, specifier: "%.0f")°C")
+                        .font(.title2.bold().monospacedDigit())
+                    Text(forecast.condition)
+                        .font(.footnote).foregroundStyle(PlaySlotTheme.muted)
+                    Spacer(minLength: 0)
                 }
-                Text("\(forecast.rainChance)% precipitation chance · \(forecast.advice)")
-                    .font(.footnote)
+                Text("\(forecast.rainChance)% rain chance. \(forecast.advice)")
+                    .font(.footnote).foregroundStyle(PlaySlotTheme.muted)
             } else {
                 Text(failed ? "Couldn't load the forecast. You can still book."
                      : "No forecast is available for this hour.")
-                    .font(.footnote)
+                    .font(.footnote).foregroundStyle(PlaySlotTheme.muted)
             }
-            Text("Open-Meteo · \(GroundTime.label(time, format: "EEE, h a"))")
-                .font(.caption).foregroundStyle(PlaySlotTheme.muted)
         }
         .playSlotCard(fill: PlaySlotTheme.soft)
         .task(id: requestId) {

@@ -48,22 +48,30 @@ struct AuthView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Image(systemName: "sportscourt.fill")
-                        .font(.title2)
-                        .foregroundStyle(.white)
-                        .frame(width: 56, height: 56)
-                        .background(PlaySlotTheme.forest, in: RoundedRectangle(cornerRadius: 14))
-                    Text("PlaySlot").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
-                    Text("Your game. Your time.").foregroundStyle(PlaySlotTheme.muted)
+                HStack(alignment: .bottom, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 9) {
+                        SportMark(icon: "sportscourt.fill", onDark: true)
+                        Text("PlaySlot")
+                            .font(.system(.largeTitle, design: .rounded).weight(.bold))
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Book your campus sports ground.")
+                            .font(.subheadline)
+                            .foregroundStyle(PlaySlotTheme.lime)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "sportscourt")
+                        .font(.system(size: 61, weight: .light))
+                        .foregroundStyle(PlaySlotTheme.lime.opacity(0.35))
+                        .accessibilityHidden(true)
                 }
+                .playSlotPanel()
 
                 VStack(alignment: .leading, spacing: 14) {
                     Text(formTitle)
                         .font(.title2.bold())
                     if needsName {
                         TextField("Full name", text: $name).textContentType(.name)
-                            .textFieldStyle(.roundedBorder)
+                            .playSlotField()
                     }
                     if !auth.signedIn {
                         TextField("Email", text: $email)
@@ -72,11 +80,11 @@ struct AuthView: View {
                             .textContentType(.emailAddress)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
-                            .textFieldStyle(.roundedBorder)
+                            .playSlotField()
                         SecureField("Password", text: $password)
                             .accessibilityIdentifier("login-password")
                             .textContentType(registering ? .newPassword : .password)
-                            .textFieldStyle(.roundedBorder)
+                            .playSlotField()
                         if registering {
                             Text("Use at least six characters.").font(.footnote)
                                 .foregroundStyle(PlaySlotTheme.muted)
@@ -117,14 +125,16 @@ struct AuthView: View {
                             password = ""
                             auth.message = nil
                         }
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 40)
                         .disabled(auth.busy)
                     }
                 }
-                .playSlotCard()
+                .playSlotCard(inset: 20)
             }
             .frame(maxWidth: 440)
             .padding(.horizontal, 20)
-            .padding(.vertical, 32)
+            .padding(.vertical, 22)
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
@@ -138,20 +148,48 @@ struct ProfileView: View {
     @State private var confirming = false
 
     var body: some View {
-        List {
-            Section("Account") {
-                LabeledContent("Name", value: player.name)
-                LabeledContent("Email", value: player.email)
-                LabeledContent("Role", value: player.role.title)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 10) {
+                    SportMark(icon: "person.fill", onDark: true)
+                    Text(player.name).font(.title.bold())
+                    Text("\(player.role.title) account")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(PlaySlotTheme.lime)
+                }
+                .playSlotPanel()
+
+                VStack(alignment: .leading, spacing: 9) {
+                    Text("Email").font(.subheadline.weight(.semibold))
+                    Text(player.email).font(.body)
+                        .foregroundStyle(PlaySlotTheme.muted)
+                        .textSelection(.enabled)
+                }
+                .playSlotCard()
+
+                if let message = auth.message {
+                    Text(message).foregroundStyle(PlaySlotTheme.destructive)
+                }
+
+                Button(role: .destructive) { confirming = true } label: {
+                    Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 45)
+                        .foregroundStyle(PlaySlotTheme.destructive)
+                }
+                .buttonStyle(.plain)
+                .playSlotCard(inset: 2)
             }
-            if let message = auth.message {
-                Text(message).foregroundStyle(PlaySlotTheme.destructive)
-            }
-            Button("Sign out", role: .destructive) { confirming = true }
+            .frame(maxWidth: 560)
+            .padding(20)
+            .frame(maxWidth: .infinity)
         }
+        .playSlotPage()
+        .navigationBarTitleDisplayMode(.inline)
         .navigationTitle("Profile")
         .confirmationDialog("Sign out of PlaySlot?", isPresented: $confirming, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) { auth.signOut() }
+            Button("Stay signed in", role: .cancel) {}
         }
     }
 }

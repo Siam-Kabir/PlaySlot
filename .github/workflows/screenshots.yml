@@ -51,7 +51,7 @@ jobs:
           output.mkdir(exist_ok=True)
           for item in json.loads((folder / "manifest.json").read_text()):
               for attachment in item["attachments"]:
-                  name = re.match(r"(0[1-6]-[a-z-]+)", attachment["suggestedHumanReadableName"])
+                  name = re.match(r"(0[1-9]-[a-z-]+)", attachment["suggestedHumanReadableName"])
                   if name:
                       shutil.copyfile(folder / attachment["exportedFileName"], output / (name[1] + ".png"))
           PY

@@ -21,68 +21,83 @@ struct ExploreView: View {
     @State private var loading = true
     @State private var message: String?
 
+    private var firstName: String {
+        player.name.split(separator: " ").first.map(String.init) ?? player.name
+    }
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Hi, \(player.name.split(separator: " ").first.map(String.init) ?? player.name)")
-                    .font(.title2.bold())
-                Text("Find a ground and book your next game.")
-                    .foregroundStyle(PlaySlotTheme.muted)
+            VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Hi, \(firstName)").font(.subheadline.weight(.semibold))
+                        .foregroundStyle(PlaySlotTheme.lime)
+                    Text("Book your next game").font(.largeTitle.bold())
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Pick a sports ground and find an open time.")
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.85))
+                }
+                .playSlotPanel()
+
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("Sports grounds").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                        Spacer(minLength: 8)
+                        if !grounds.isEmpty {
+                            Text("\(grounds.count) \(grounds.count == 1 ? "ground" : "grounds")")
+                                .font(.footnote).foregroundStyle(PlaySlotTheme.muted)
+                        }
+                    }
+
+                    if loading && grounds.isEmpty {
+                        ProgressView("Loading grounds…")
+                    } else if let message {
+                        ScreenMessage(title: "Couldn't load grounds", detail: message, icon: "wifi.exclamationmark")
+                        Button("Try again") { Task { await load() } }
+                    } else if grounds.isEmpty {
+                        ScreenMessage(title: "No grounds yet",
+                                      detail: "Grounds will appear when an admin adds them.",
+                                      icon: "sportscourt")
+                    }
+
+                    ForEach(grounds) { ground in
+                        NavigationLink {
+                            GroundDetailsView(ground: ground, player: player)
+                        } label: {
+                            HStack(spacing: 13) {
+                                SportMark(icon: ground.icon)
+                                VStack(alignment: .leading, spacing: 5) {
+                                    Text(ground.name).font(.headline).foregroundStyle(PlaySlotTheme.ink)
+                                    Text(ground.sportType).font(.caption.weight(.semibold))
+                                        .foregroundStyle(PlaySlotTheme.forest)
+                                    Label(ground.location, systemImage: "mappin")
+                                        .font(.footnote).foregroundStyle(PlaySlotTheme.muted)
+                                }
+                                Spacer(minLength: 4)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(PlaySlotTheme.forest)
+                                    .accessibilityHidden(true)
+                            }
+                            .playSlotCard(inset: 14)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("ground-\(ground.id)")
+                    }
+                }
 
                 if let ground = grounds.first {
                     WeatherCard(ground: ground, time: Date(), title: "Weather near \(ground.name)")
                 }
-
-                Text("Sports grounds").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                if loading {
-                    ProgressView("Loading grounds…")
-                } else if let message {
-                    ScreenMessage(title: "Couldn't load grounds", detail: message, icon: "wifi.exclamationmark")
-                    Button("Try again") { Task { await load() } }
-                } else if grounds.isEmpty {
-                    ScreenMessage(title: "No grounds yet",
-                                  detail: "Grounds will appear when an admin adds them.",
-                                  icon: "sportscourt")
-                }
-
-                ForEach(grounds) { ground in
-                    NavigationLink {
-                        GroundDetailsView(ground: ground, player: player)
-                    } label: {
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack(alignment: .top, spacing: 12) {
-                                Image(systemName: ground.icon)
-                                    .font(.title2)
-                                    .foregroundStyle(PlaySlotTheme.forest)
-                                    .frame(width: 45, height: 45)
-                                    .background(PlaySlotTheme.soft, in: RoundedRectangle(cornerRadius: 10))
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(ground.name).font(.headline).foregroundStyle(PlaySlotTheme.ink)
-                                    Text(ground.sportType).font(.footnote).foregroundStyle(PlaySlotTheme.forest)
-                                    Label(ground.location, systemImage: "mappin")
-                                        .font(.footnote).foregroundStyle(PlaySlotTheme.muted)
-                                }
-                                Spacer(minLength: 0)
-                            }
-                            Divider()
-                            HStack {
-                                Text("View slots")
-                                Spacer()
-                                Image(systemName: "arrow.right")
-                            }
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(PlaySlotTheme.forest)
-                        }
-                        .playSlotCard()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("ground-\(ground.id)")
-                }
             }
+            .frame(maxWidth: 560)
             .padding(20)
+            .frame(maxWidth: .infinity)
         }
         .playSlotPage()
         .navigationTitle("Explore")
+        .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .refreshable { await load() }
     }
@@ -122,26 +137,39 @@ struct GroundDetailsView: View {
     }
 
     var body: some View {
+        let today = GroundTime.calendar.startOfDay(for: Date())
+        let tomorrow = GroundTime.calendar.date(byAdding: .day, value: 1, to: today) ?? today
+
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Label(ground.sportType, systemImage: ground.icon)
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(PlaySlotTheme.forest)
-                    Text(ground.name).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
-                    Label(ground.location, systemImage: "mappin").foregroundStyle(PlaySlotTheme.muted)
-                    Text(ground.description)
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 9) {
+                    HStack(spacing: 11) {
+                        SportMark(icon: ground.icon, onDark: true)
+                        Text(ground.sportType).font(.subheadline.weight(.semibold))
+                            .foregroundStyle(PlaySlotTheme.lime)
+                    }
+                    Text(ground.name).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                    Label(ground.location, systemImage: "mappin").font(.subheadline)
+                    Text(ground.description).font(.footnote).foregroundStyle(.white.opacity(0.82))
                 }
-                WeatherCard(ground: ground, time: forecastTime,
-                            title: selected == nil ? "Ground forecast" : "Forecast for your slot")
+                .playSlotPanel()
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Choose a time").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    DatePicker("Booking date", selection: $day,
-                               in: GroundTime.calendar.startOfDay(for: Date())..., displayedComponents: .date)
+
+                    HStack(spacing: 8) {
+                        dateButton("Today", date: today)
+                        dateButton("Tomorrow", date: tomorrow)
+                    }
+                    DatePicker("Booking date", selection: $day, in: today..., displayedComponents: .date)
+                        .font(.subheadline.weight(.medium))
                         .environment(\.timeZone, GroundTime.zone)
                         .environment(\.calendar, GroundTime.calendar)
                         .disabled(busy)
-                    Text("One-hour slots · Bangladesh time").font(.footnote).foregroundStyle(PlaySlotTheme.muted)
+                    Divider().overlay(PlaySlotTheme.border)
+                    Text("1-hour slots · Bangladesh time").font(.footnote)
+                        .foregroundStyle(PlaySlotTheme.muted)
+
                     if loading {
                         ProgressView("Checking slots…")
                     } else if let loadError {
@@ -156,24 +184,42 @@ struct GroundDetailsView: View {
                     }
                 }
                 .playSlotCard()
+
+                WeatherCard(ground: ground, time: forecastTime,
+                            title: selected == nil ? "Ground forecast" : "Forecast for your slot")
             }
+            .frame(maxWidth: 560)
             .padding(20)
+            .frame(maxWidth: .infinity)
         }
         .playSlotPage()
         .navigationTitle("Book a ground")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button {
-                guard let selected else { return }
-                Task { await confirm(selected) }
-            } label: {
-                if busy { ProgressView().tint(.white) } else { Text("Confirm booking") }
+            VStack(alignment: .leading, spacing: 8) {
+                if let selected {
+                    Text(GroundTime.label(selected.startTime, format: "EEE, d MMM · h:mm a"))
+                        .font(.footnote.weight(.semibold)).foregroundStyle(PlaySlotTheme.forest)
+                }
+                Button {
+                    guard let selected else { return }
+                    Task { await confirm(selected) }
+                } label: {
+                    if busy {
+                        ProgressView().tint(.white)
+                    } else {
+                        Text("Confirm booking")
+                    }
+                }
+                .buttonStyle(PlaySlotButton())
+                .disabled(selected == nil || busy || loading)
             }
-            .buttonStyle(PlaySlotButton())
-            .disabled(selected == nil || busy || loading)
+            .frame(maxWidth: 560)
             .padding(.horizontal, 20)
             .padding(.vertical, 10)
+            .frame(maxWidth: .infinity)
             .background(PlaySlotTheme.background)
+            .overlay(alignment: .top) { Divider().overlay(PlaySlotTheme.border) }
         }
         .onChange(of: day) { _ in
             selectedId = nil
@@ -188,6 +234,24 @@ struct GroundDetailsView: View {
         }
     }
 
+    private func dateButton(_ title: String, date: Date) -> some View {
+        let picked = GroundTime.calendar.isDate(day, inSameDayAs: date)
+        return Button {
+            day = date
+        } label: {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 8)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(picked ? .white : PlaySlotTheme.forest)
+                .background(picked ? PlaySlotTheme.forest : PlaySlotTheme.soft,
+                            in: RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+        .disabled(busy)
+        .accessibilityAddTraits(picked ? .isSelected : [])
+    }
+
     private func slotButton(_ slot: Slot) -> some View {
         let past = slot.startTime <= Date()
         let unavailable = slot.isBooked || past
@@ -197,17 +261,21 @@ struct GroundDetailsView: View {
             selectedId = slot.id
         } label: {
             VStack(spacing: 4) {
-                Text(GroundTime.label(slot.startTime, format: "h:mm a")).font(.subheadline.bold())
+                Text(GroundTime.label(slot.startTime, format: "h:mm a"))
+                    .font(.subheadline.bold().monospacedDigit())
                 Text(past ? "Past" : (slot.isBooked ? "Booked" : (picked ? "Selected" : "Available")))
                     .font(.caption)
             }
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 54)
             .foregroundStyle(picked ? .white : (unavailable ? PlaySlotTheme.muted : PlaySlotTheme.forest))
             .background(picked ? PlaySlotTheme.forest : (unavailable ? PlaySlotTheme.background : PlaySlotTheme.soft),
-                        in: RoundedRectangle(cornerRadius: 12))
+                        in: RoundedRectangle(cornerRadius: 11))
         }
         .buttonStyle(.plain)
         .disabled(unavailable || busy)
+        .accessibilityIdentifier(unavailable ? "slot-unavailable" : "slot-available")
+        .accessibilityAddTraits(picked ? .isSelected : [])
     }
 
     private func loadSlots() async {

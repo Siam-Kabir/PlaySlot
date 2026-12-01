@@ -76,15 +76,37 @@ async function prepare() {
     const profilePath = "users/" + uid;
     const slotPath = "slots/" + slotId;
     const bookingPath = "bookings/" + bookingId;
-    await database(":commit", "POST", { writes: [
+    const writes = [
         create(profilePath, fields({ id: uid, name: "PlaySlot Demo", email, role: "student" }), true),
         create(slotPath, { ...fields({ id: slotId, groundId, isBooked: true, bookingId }),
             startTime: timestamp(start), endTime: timestamp(start + 3_600_000) }),
         create(bookingPath, { ...fields({ id: bookingId, userId: uid, groundId, slotId,
             groundName: "Campus Football Field", status: "confirmed" }),
             startTime: timestamp(start), endTime: timestamp(start + 3_600_000) }, true)
-    ] });
+    ];
+    // Provide a starting point for the slot picker even when the live demo dates have passed.
+    let openPath;
+    for (const hour of [16, 17, 18, 19, 20]) {
+        const openStart = today + 86_400_000 + hour * 3_600_000;
+        const openId = "demo-basketball_" + openStart;
+        openPath = "slots/" + openId;
+        try {
+            const existing = await database("/" + openPath, "GET");
+            if (existing.fields?.isBooked?.booleanValue === false) break;
+        } catch (error) {
+            if (error.status !== 404) throw error;
+            writes.push(create(openPath, { ...fields({ id: openId, groundId: "demo-basketball",
+                isBooked: false, bookingId: "" }), startTime: timestamp(openStart),
+                endTime: timestamp(openStart + 3_600_000) }));
+            break;
+        }
+        openPath = undefined;
+    }
+    if (!openPath) throw new Error("No open basketball slot is available for screenshots");
+
+    const result = await database(":commit", "POST", { writes });
     state.paths = [bookingPath, slotPath, profilePath];
+    if (writes.length === 4) state.openSlot = { path: openPath, updateTime: result.writeResults.at(-1).updateTime };
     saveState();
     writeFileSync("PlaySlotUITests/DemoLogin.json", JSON.stringify({ email, password }), { mode: 0o600 });
 }
@@ -99,6 +121,19 @@ async function cleanup() {
     console.log("::add-mask::" + account.idToken);
     state.token = account.idToken;
     try {
+        if (state.openSlot) {
+            try {
+                await database(":commit", "POST", { writes: [{
+                    delete: projectPath + "/" + state.openSlot.path,
+                    currentDocument: { updateTime: state.openSlot.updateTime }
+                }] });
+            } catch (error) {
+                // Leave the slot in place if someone has booked or edited it since setup.
+                if (error.message !== "FAILED_PRECONDITION" && error.status !== 404) {
+                    console.warn("Could not remove the temporary open slot:", error.message);
+                }
+            }
+        }
         if (state.paths.length) {
             await database(":commit", "POST", { writes: state.paths.map(path => ({ delete: projectPath + "/" + path })) });
         }

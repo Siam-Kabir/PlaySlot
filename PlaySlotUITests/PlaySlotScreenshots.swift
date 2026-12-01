@@ -47,21 +47,35 @@ final class PlaySlotScreenshots: XCTestCase {
         }
         ground.tap()
         XCTAssertTrue(app.navigationBars["Book a ground"].waitForExistence(timeout: 20))
-        let available = app.staticTexts["Available"].firstMatch
-        if !available.waitForExistence(timeout: 25) {
-            app.swipeUp()
-        }
-        XCTAssertTrue(available.waitForExistence(timeout: 12))
+        app.buttons["Tomorrow"].tap()
+        let available = app.buttons.matching(identifier: "slot-available").firstMatch
+        XCTAssertTrue(available.waitForExistence(timeout: 25))
+        if !available.isHittable { app.swipeUp() }
         capture("04-ground-and-slots")
+
+        available.tap()
+        let confirm = app.buttons["Confirm booking"]
+        XCTAssertTrue(confirm.isEnabled)
+        capture("07-selected-slot")
 
         app.tabBars.buttons["Bookings"].tap()
         XCTAssertTrue(app.navigationBars["My bookings"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.staticTexts["Confirmed"].waitForExistence(timeout: 25))
         capture("05-bookings")
 
+        app.buttons["Cancel booking"].tap()
+        let keepBooking = app.buttons["Keep booking"]
+        XCTAssertTrue(keepBooking.waitForExistence(timeout: 8))
+        capture("08-cancel-confirmation")
+        keepBooking.tap()
+
         app.tabBars.buttons["Profile"].tap()
         XCTAssertTrue(app.navigationBars["Profile"].waitForExistence(timeout: 15))
         capture("06-profile")
+
+        app.buttons["Sign out"].tap()
+        XCTAssertTrue(app.buttons["Stay signed in"].waitForExistence(timeout: 8))
+        capture("09-sign-out-confirmation")
     }
 
     private func capture(_ name: String) {

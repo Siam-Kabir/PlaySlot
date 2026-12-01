@@ -16,8 +16,13 @@ struct AdminView: View {
             List {
                 Section("Overview") {
                     if loading { ProgressView("Loading dashboard…") }
-                    LabeledContent("Active grounds", value: "\(grounds.count)")
-                    LabeledContent("Upcoming bookings", value: "\(bookingCount)")
+                    HStack(alignment: .top, spacing: 18) {
+                        overviewCount(grounds.count, title: "Active grounds")
+                        overviewCount(bookingCount, title: "Upcoming bookings")
+                    }
+                    .playSlotPanel()
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
                     NavigationLink {
                         BookingsView()
                     } label: {
@@ -58,7 +63,10 @@ struct AdminView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .playSlotPage()
             .navigationTitle("PlaySlot Admin")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     NavigationLink {
@@ -81,6 +89,17 @@ struct AdminView: View {
                 Text("This hides the ground from Explore and closes it to new bookings. Existing bookings remain in All bookings.")
             }
         }
+    }
+
+    private func overviewCount(_ count: Int, title: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(count.formatted()).font(.largeTitle.bold().monospacedDigit())
+            Text(title).font(.footnote.weight(.semibold)).foregroundStyle(PlaySlotTheme.lime)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityValue(count.formatted())
     }
 
     private func load() async {

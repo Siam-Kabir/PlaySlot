@@ -1,14 +1,15 @@
 import SwiftUI
 
 enum PlaySlotTheme {
-    static let forest = color(0x166534)
-    static let accent = color(0x22C55E)
-    static let soft = color(0xF0FDF4)
-    static let background = color(0xF8FAFC)
-    static let ink = color(0x17251D)
-    static let muted = color(0x64748B)
-    static let border = color(0xE2E8F0)
-    static let destructive = color(0xDC2626)
+    static let forest = color(0x13533B)
+    static let pine = color(0x123D30)
+    static let lime = color(0xD2F68D)
+    static let soft = color(0xEAF3E9)
+    static let background = color(0xF5F7F2)
+    static let ink = color(0x182C24)
+    static let muted = color(0x52645A)
+    static let border = color(0xDDE6DA)
+    static let destructive = color(0xB52828)
 
     private static func color(_ hex: UInt32) -> Color {
         Color(red: Double((hex >> 16) & 255) / 255,
@@ -23,20 +24,40 @@ struct PlaySlotButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 50)
-            .foregroundStyle(.white)
-            .background(PlaySlotTheme.forest.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.45),
-                        in: RoundedRectangle(cornerRadius: 12))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .foregroundStyle(enabled ? .white : PlaySlotTheme.muted)
+            .background(enabled ? PlaySlotTheme.forest : PlaySlotTheme.soft,
+                        in: RoundedRectangle(cornerRadius: 14))
+            .opacity(configuration.isPressed ? 0.82 : 1)
     }
 }
 
 extension View {
-    func playSlotCard(fill: Color = .white) -> some View {
-        padding(16)
+    func playSlotCard(fill: Color = .white, inset: CGFloat = 16) -> some View {
+        padding(inset)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(fill, in: RoundedRectangle(cornerRadius: 16))
+            .background(fill, in: RoundedRectangle(cornerRadius: 18))
             .overlay {
-                RoundedRectangle(cornerRadius: 16).strokeBorder(PlaySlotTheme.border)
+                RoundedRectangle(cornerRadius: 18).strokeBorder(PlaySlotTheme.border)
+                    .allowsHitTesting(false)
+            }
+    }
+
+    func playSlotPanel() -> some View {
+        padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(PlaySlotTheme.pine, in: RoundedRectangle(cornerRadius: 22))
+            .foregroundStyle(.white)
+    }
+
+    func playSlotField() -> some View {
+        padding(.horizontal, 14)
+            .frame(minHeight: 48)
+            .background(PlaySlotTheme.background, in: RoundedRectangle(cornerRadius: 12))
+            .overlay {
+                RoundedRectangle(cornerRadius: 12).strokeBorder(PlaySlotTheme.border)
                     .allowsHitTesting(false)
             }
     }
