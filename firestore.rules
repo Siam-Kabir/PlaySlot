@@ -1,10 +1,129 @@
 rules_version = '2';
 
-// Each user can only read/write their own tasks: users/{uid}/tasks/{taskId}
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId}/tasks/{taskId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+
+    function isAdmin() {
+      return hasRole('admin');
+    }
+
+    function activeGround(id) {
+      return get(/databases/$(database)/documents/grounds/$(id)).data.isArchived == false;
+    }
+
+    function validText(value, limit) {
+      return value is string && value.size() > 0 && value.size() <= limit;
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['id', 'name', 'email', 'role', 'createdAt'])
+        && request.resource.data.id == uid
+        && validText(request.resource.data.name, 80)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'student'
+        && request.resource.data.createdAt == request.time;
+      // Promote accounts manually in the Firebase console.
+    }
+
+    match /grounds/{groundId} {
+      function validGround(data) {
+        return data.keys().hasOnly(['id', 'name', 'sportType', 'location', 'description',
+                                    'latitude', 'longitude', 'isArchived'])
+          && data.id == groundId && validText(data.name, 100)
+          && validText(data.sportType, 40) && validText(data.location, 140)
+          && validText(data.description, 500)
+          && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+          && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+          && data.isArchived is bool;
+      }
+
+      allow read: if signedIn() && (resource.data.isArchived == false || isAdmin());
+      allow create: if isAdmin() && validGround(request.resource.data)
+        && request.resource.data.isArchived == false;
+      allow update: if isAdmin() && validGround(request.resource.data)
+        && resource.data.isArchived == false;
+      // Archive instead of physically deleting a ground used by bookings.
+    }
+
+    match /slots/{slotId} {
+      function validSlot(data) {
+        return data.keys().hasOnly(['id', 'groundId', 'startTime', 'endTime', 'isBooked', 'bookingId'])
+          && data.id == slotId && data.groundId is string && data.startTime is timestamp
+          && slotId == data.groundId + '_' + string(data.startTime.toMillis())
+          && data.startTime > request.time
+          && data.startTime.toMillis() % 3600000 == 0 && data.startTime.nanos() == 0
+          && data.startTime.hours() >= 2 && data.startTime.hours() < 14
+          && data.endTime == data.startTime + duration.value(1, 'h')
+          && data.isBooked == false && data.bookingId == '' && activeGround(data.groundId);
+      }
+
+      function reserveSlot() {
+        let id = request.resource.data.bookingId;
+        let path = /databases/$(database)/documents/bookings/$(id);
+        let booking = getAfter(path).data;
+        return hasRole('student') && !resource.data.isBooked && resource.data.bookingId == ''
+          && request.resource.data.isBooked == true && id is string && id.size() > 0
+          && !exists(path) && booking.slotId == slotId && booking.userId == request.auth.uid
+          && booking.status == 'confirmed';
+      }
+
+      function releaseSlot() {
+        let id = resource.data.bookingId;
+        let path = /databases/$(database)/documents/bookings/$(id);
+        let before = get(path).data;
+        let after = getAfter(path).data;
+        return resource.data.isBooked == true && request.resource.data.isBooked == false
+          && request.resource.data.bookingId == ''
+          && before.slotId == slotId && before.status == 'confirmed' && after.status == 'cancelled'
+          && (before.userId == request.auth.uid || isAdmin());
+      }
+
+      allow read: if signedIn();
+      allow create: if isAdmin() && validSlot(request.resource.data);
+      allow update: if signedIn() && resource.data.startTime > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isBooked', 'bookingId'])
+        && (reserveSlot() || releaseSlot());
+      allow delete: if isAdmin() && !resource.data.isBooked && resource.data.bookingId == '';
+    }
+
+    match /bookings/{bookingId} {
+      function validBooking(data) {
+        let slotPath = /databases/$(database)/documents/slots/$(data.slotId);
+        let slot = get(slotPath).data;
+        let reserved = getAfter(slotPath).data;
+        let ground = get(/databases/$(database)/documents/grounds/$(data.groundId)).data;
+        return data.keys().hasOnly(['id', 'userId', 'groundId', 'slotId', 'groundName',
+                                    'startTime', 'endTime', 'status', 'createdAt'])
+          && data.id == bookingId && data.userId == request.auth.uid
+          && data.createdAt == request.time && data.status == 'confirmed'
+          && slot.groundId == data.groundId && ground.isArchived == false && data.groundName == ground.name
+          && data.startTime == slot.startTime && data.endTime == slot.endTime && data.startTime > request.time
+          && slot.isBooked == false && reserved.isBooked == true && reserved.bookingId == bookingId;
+      }
+
+      function releasedBookingSlot() {
+        let path = /databases/$(database)/documents/slots/$(resource.data.slotId);
+        let before = get(path).data;
+        let after = getAfter(path).data;
+        return before.bookingId == bookingId && before.isBooked == true
+          && after.bookingId == '' && after.isBooked == false;
+      }
+
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if hasRole('student') && validBooking(request.resource.data);
+      allow update: if signedIn() && (resource.data.userId == request.auth.uid || isAdmin())
+        && resource.data.status == 'confirmed' && resource.data.startTime > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'cancelled' && releasedBookingSlot();
     }
   }
 }

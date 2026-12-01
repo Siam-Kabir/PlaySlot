@@ -1,60 +1,66 @@
-# Siam Todo – iOS (SwiftUI + Firebase)
+# PlaySlot
 
-Simple professional Todo app for the Mobile Computing Lab.
+PlaySlot is a native iOS app for booking campus sports grounds and checking the weather before a game. It is an individual Mobile Computing lab project.
 
-The interface uses a warm paper and forest-green palette with light and dark appearances, a scrollable task overview, and consistent form controls.
+## Features
 
-**Features**
-- Firebase Authentication (email/password): sign up, login, logout, password reset
-- Firestore database: each user's tasks live at `users/{uid}/tasks/{taskId}`
-- Task has a **title** and a **description**
-- CRUD: create, read (realtime), update (edit / mark done), delete (swipe)
-- Search, All / Active / Done filter, completed counter
+- Students register with an email and password, explore grounds, check a forecast, and book or cancel their own slots. The Bookings tab shows upcoming reservations and history.
+- Admins manage grounds and publish or remove one-hour slots. They can see and cancel upcoming bookings for any student.
+- Ground removal archives the ground, closes it to new reservations, and preserves existing bookings and history.
+- Slots use Bangladesh time (Asia/Dhaka). The first slot starts at 8 AM and the last starts at 7 PM. Forecasts are advisory and available for up to seven days.
 
-**Requirements:** macOS with Xcode 15+, iOS 16+ target, a Firebase account.
+## Project structure
 
-## Folder structure
+| Location | What it contains |
+| --- | --- |
+| `PlaySlot/Models` | Player, ground, slot, and booking data |
+| `PlaySlot/Services` | Firebase Auth, Firestore transactions, and Open-Meteo requests |
+| `PlaySlot/Views` | Sign-in, student tabs, booking screens, and admin forms |
+| `PlaySlot/Components`, `Theme`, `Assets.xcassets` | Shared SwiftUI controls, palette, and assets |
+| `project.yml` | XcodeGen configuration and Firebase Swift Package dependencies |
+| `firestore.rules` | Database access rules |
 
-```
-TodoListApp/
-├── TodoListApp.xcodeproj
-├── firestore.rules               # security rules (paste into Firebase console)
-└── TodoListApp/
-    ├── TodoListApp.swift         # @main, FirebaseApp.configure()
-    ├── Models/TodoTask.swift
-    ├── ViewModels/AuthViewModel.swift
-    ├── ViewModels/TaskViewModel.swift   # Firestore CRUD + realtime listener
-    ├── Views/RootView.swift
-    ├── Views/AuthView.swift
-    ├── Views/TaskListView.swift
-    ├── Views/TaskRowView.swift
-    ├── Views/TaskEditorView.swift
-    └── Assets.xcassets
-```
+The app uses Swift, SwiftUI, Firebase Authentication, Cloud Firestore, URLSession, Codable, JSONDecoder, and the [Open-Meteo API](https://open-meteo.com/en/docs).
 
-## Connect to Firebase (step by step)
+## Test with PlaySlot Cloud Firestore
 
-Current configuration: Firebase project **ToDoSiam** (`todosiam-d054c`), Apple app **Siam Todo List**, bundle ID `com.siam.TodoListApp`. Email/Password authentication is enabled, and `firestore.rules` has been published to the default database. The local `GoogleService-Info.plist` is intentionally ignored by Git; after cloning, download it for this Firebase app and place it at the path in step 4.
+The iOS app uses the **PlaySlot** Firebase project (`playslot-f99c3`) and bundle ID `com.siam.PlaySlot`.
 
-1. Open `TodoListApp.xcodeproj` in Xcode. Wait for **Swift Package Manager** to download `firebase-ios-sdk` (bottom status bar; first time takes a few minutes).
-2. Select the project > target **TodoListApp** > **Signing & Capabilities** > choose your Apple **Team**. The bundle identifier is `com.siam.TodoListApp` in both build configurations. If you change it, use the same identifier when registering the Firebase app.
-3. Sign in to https://console.firebase.google.com with the Firebase account you want to use. Create or select a Firebase project, then **Add app** > **iOS**. Register the exact bundle identifier from Xcode and download its `GoogleService-Info.plist`.
-4. Put the downloaded file at `TodoListApp/GoogleService-Info.plist`. The previous Firebase configuration is preserved as `TodoListApp/GoogleService-Info.previous.plist` and is no longer used. The Xcode project already references the new file's path and already includes the Firebase SDK and initialization code. Keep the downloaded filename exactly `GoogleService-Info.plist`.
-5. Firebase console > **Build > Authentication > Get started > Sign-in method** > enable **Email/Password**.
-6. Firebase console > **Build > Firestore Database > Create database** (start in production mode, pick the nearest region).
-7. Firestore > **Rules** tab > paste the contents of `firestore.rules` > **Publish** in the new Firebase project.
-8. Run on a simulator (iPhone 15 / 16) with **Cmd + R**. Sign up, add tasks, and see them appear in Firestore under `users/<uid>/tasks`.
+1. Put the matching `GoogleService-Info.plist` in the inner `PlaySlot/` folder and then generate the Xcode project. Git ignores this file.
+2. In the [Firebase console](https://console.firebase.google.com/), enable Email/Password and create the default Firestore database. Firebase Test mode can be used temporarily with disposable test data.
+3. When you're ready to enforce student and admin access on Firebase, publish `firestore.rules`. The [Firebase CLI](https://firebase.google.com/docs/cli) can deploy the rules from the repository root.
 
-## Troubleshooting
+   ```sh
+   firebase deploy --only firestore:rules --project playslot-f99c3
+   ```
 
-| Problem | Fix |
-|---|---|
-| `The default Firebase app has not been configured` / crash on launch | Put the new `GoogleService-Info.plist` at the path in step 4 and check that it has target membership. |
-| `Missing or insufficient permissions` | Publish the rules from `firestore.rules` (step 7). |
-| Auth error "operation not allowed" | Enable Email/Password in Authentication (step 5). |
-| Packages fail to resolve | File > Packages > Reset Package Caches, then Resolve Package Versions. |
-| Signing error | Select your Team in Signing & Capabilities, use a unique Bundle ID. |
+## Run on a lab Mac
 
-## If the .xcodeproj does not open
+1. Use Xcode 16 or newer with an iOS Simulator installed. Install [XcodeGen](https://github.com/yonaskolb/XcodeGen) with Homebrew if needed.
+2. From the repository root, run these commands after adding the Firebase plist.
 
-Create it manually (2 minutes): Xcode > New Project > iOS App > Interface **SwiftUI**, Language **Swift**, name `TodoListApp`. Delete the default `ContentView.swift` and `TodoListAppApp.swift`, drag in the `Models`, `ViewModels`, `Views` folders and `TodoListApp.swift` from this zip. Then File > Add Package Dependencies > `https://github.com/firebase/firebase-ios-sdk` > add **FirebaseAuth** and **FirebaseFirestore**. Continue from step 3 above.
+   ```sh
+   brew install xcodegen
+   xcodegen generate
+   open PlaySlot.xcodeproj
+   ```
+
+3. Let Xcode resolve packages. Choose the **PlaySlot** scheme and an iPhone Simulator, then press **Run**. The minimum deployment target is iOS 16. A Simulator build does not need a paid Apple Developer account.
+4. To add the Firebase plist after generating the project, run `xcodegen generate` again. A build without the plist opens a configuration message.
+
+## Make a demo admin
+
+1. Register an account in PlaySlot. It starts as a Student and creates a `users/{uid}` document.
+2. Find the account UID in Firebase Authentication. In Firestore, open `users/{uid}` and change its `role` field to the string `admin`. Sign out and sign back in to load the updated profile.
+3. In **PlaySlot Admin**, choose **Add demo grounds**, then **Manage time slots** on either ground. Publish one or two future hours, and use a separate Student account to book and cancel them.
+
+## GitHub Actions
+
+The **iOS Simulator build** workflow generates the Xcode project and runs `xcodebuild` on a macOS runner for pushes, pull requests, and manual runs. It compiles without Firebase configuration or signing. A green run checks compilation. To exercise booking and authentication, run the app with Firebase configured.
+
+## Viva notes
+
+- `AuthService` listens for Firebase Auth session changes and reads the user's Firestore profile. Rules let a new user create only a Student profile. The app opens a different screen based on the stored role.
+- A slot document ID combines the ground ID and start timestamp. The app calculates the 12 daily slot IDs and queries by document ID, so no custom composite index is needed. To reserve a slot, a transaction reads the slot and ground, then writes both the reservation and the booking. Firestore retries on conflicting changes. The rules also require both writes, and check the start time using the server clock.
+- Cancellation changes the booking status and releases the same slot in one transaction. The booking keeps a copy of the ground name and times for history.
+- `WeatherService` decodes hourly forecasts for the ground's coordinates. The screen refreshes when a student picks a different hour. Booking stays available if the forecast fails.
