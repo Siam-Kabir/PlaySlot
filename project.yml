@@ -17,13 +17,9 @@ targets:
   PlaySlot:
     type: application
     platform: iOS
+    # XcodeGen bundles files present in this directory at generation time.
     sources:
       - path: PlaySlot
-        excludes:
-          - GoogleService-Info.plist
-      - path: PlaySlot/GoogleService-Info.plist
-        optional: true
-        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.siam.PlaySlot
